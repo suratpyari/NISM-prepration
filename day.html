@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NISM V-D Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#EDE7FB;--surface:#FFFFFF;--ink:#2E2350;--muted:#6B6290;--line:#D9CFF3;--accent:#7C5CD6;--accent-ink:#FFFFFF;--chip:#F4F0FD}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh}
+.top{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--surface);border-bottom:2px solid var(--line)}
+.title{flex:1 1 200px;min-width:0;font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;font-weight:800;font-size:1.05rem;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title small{display:block;font-family:"Nunito Sans",system-ui,sans-serif;font-weight:700;font-size:.75rem;color:var(--muted)}
+.grp{display:flex;gap:6px;align-items:center}
+a.b,button.b{font:inherit;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap;cursor:pointer;border-radius:10px;padding:7px 12px;background:var(--chip);color:var(--ink);border:1px solid var(--line)}
+a.b.home{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 3px 0 #5B3FB0}
+.seg{display:flex;background:var(--chip);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg a{font-weight:700;font-size:.9rem;text-decoration:none;color:var(--ink);padding:7px 12px}
+.seg a[aria-current="page"]{background:var(--accent);color:var(--accent-ink)}
+a.b[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.frame{flex:1 1 auto;position:relative;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.fb{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center}
+.fb .card{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 5px 0 var(--line);max-width:420px}
+.fb p{color:var(--muted);margin:8px 0 18px}
+.fb a{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:14px;box-shadow:0 4px 0 #5B3FB0;padding:12px 22px;font-weight:700;text-decoration:none}
+.hidden{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:640px){.title{flex-basis:100%;order:-1}.grp.nav{margin-left:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="b home" href="index.html">&#8962; Home</a>
+  <div class="title" id="title"></div>
+  <nav class="seg" id="seg" aria-label="View"></nav>
+  <div class="grp nav"><a class="b" id="prev">&#8249; Prev</a><a class="b" id="next">Next &#8250;</a></div>
+  <a class="b" id="open" target="_blank" rel="noopener">Open in new tab &#8599;</a>
+</header>
+<main class="frame">
+  <iframe id="f" title="Study material"></iframe>
+  <div class="fb hidden" id="fb"><div class="card"><strong id="fbT">This PDF can't show inside the page here.</strong><p>Open it directly, then use your browser's back button to return.</p><a id="fbA" target="_blank" rel="noopener">Open PDF</a></div></div>
+</main>
+<script>
+const DAYS=[[1, "Investment Landscape"], [2, "Concept and Role of a Mutual Fund"], [3, "Legal Structure of Mutual Funds in India"], [4, "Legal and Regulatory Framework"], [5, "Scheme Related Information"], [6, "Fund Distribution and Channel Management Practices"], [7, "Net Asset Value, Total Expense Ratio and Pricing of Units"], [8, "Taxation"], [9, "Investor Services"], [10, "Risk, Return and performance of funds"], [11, "Mutual Fund Scheme Performance"], [12, "Mutual Fund Scheme Selection"], [13, "Basics of Derivatives"], [14, "Understanding the Index"], [15, "Introduction of Forwards and Futures"], [16, "Introduction to Options"], [17, "Strategies Using Equity Futures and Equity Options"], [18, "Introduction to Interest Rate, Interest Rate Instruments and Fixed Income Market"], [19, "Interest Rate Derivatives"], [20, "Exchange Traded Interest Rate Futures"], [21, "Exchange Traded Interest Rate Options"], [22, "Strategies Using Exchange Traded Derivatives"]];
+const RES={notes:["Full short notes","resources/short-notes-full.pdf"],kit:["Exam preparation kit","resources/exam-preparation-kit.pdf"],overview:["Exam overview","resources/prep-kit-overview.pdf"]};
+const p=new URLSearchParams(location.search);
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+let src,isPdf,label,sub;
+const r=p.get("r");
+if(r&&RES[r]){
+  [label,src]=RES[r];isPdf=true;sub="Resource";
+  $("seg").classList.add("hidden");document.querySelector(".grp.nav").classList.add("hidden");
+}else{
+  let d=parseInt(p.get("d"),10);if(!(d>=1&&d<=DAYS.length))d=1;
+  const v=p.get("v")==="quiz"?"quiz":"read";
+  const t=DAYS[d-1][1];
+  src=`days/day-${pad(d)}/${v==="quiz"?"quiz.html":"reading.pdf"}`;isPdf=v==="read";
+  label=`Chapter ${d}: ${t}`;sub=`Day ${d} of ${DAYS.length} · ${v==="quiz"?"Quiz":"Reading"}`;
+  $("seg").innerHTML=`<a href="day.html?d=${d}&v=read"${v==="read"?' aria-current="page"':""}>Reading</a><a href="day.html?d=${d}&v=quiz"${v==="quiz"?' aria-current="page"':""}>Quiz</a>`;
+  const nav=(el,n)=>{if(n<1||n>DAYS.length){el.setAttribute("aria-disabled","true");}else el.href=`day.html?d=${n}&v=${v}`;};
+  nav($("prev"),d-1);nav($("next"),d+1);
+}
+document.title=`${label} · NISM V-D`;
+$("title").innerHTML="";$("title").append(document.createTextNode(label));
+const s=document.createElement("small");s.textContent=sub;$("title").append(s);
+$("open").href=src;$("open").textContent=isPdf?"Open PDF \u2197":"Open in new tab \u2197";
+const mobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||matchMedia("(max-width:640px)").matches;
+if(isPdf&&(mobile||navigator.pdfViewerEnabled===false)){
+  $("f").classList.add("hidden");$("fb").classList.remove("hidden");$("fbA").href=src;
+  $("fbT").textContent=label;
+}else{$("f").src=src;}
+document.addEventListener("keydown",e=>{
+  if(e.target!==document.body)return;
+  if(e.key==="ArrowLeft"&&$("prev").href)location.href=$("prev").href;
+  if(e.key==="ArrowRight"&&$("next").href)location.href=$("next").href;
+});
+</script>
+</body>
+</html>
