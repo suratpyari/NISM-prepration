@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 11: Mutual Fund Scheme Performance — Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#EDE7FB; --surface:#FFFFFF; --ink:#2E2350; --muted:#6B6290; --line:#D9CFF3;
+  --accent:#7C5CD6; --accent-ink:#FFFFFF; --ok:#3E9B6A; --ok-bg:#DFF3E7; --bad:#D9725B; --bad-bg:#FBE5DF;
+  --chip:#F4F0FD;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,2.8rem);font-weight:800}
+h2{font-size:1.5rem;font-weight:700}
+.sub{color:var(--muted);margin:6px 0 24px}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 5px 0 var(--line)}
+.label{font-weight:700;margin:20px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid transparent;background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.95rem;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:#E3DAFB}
+.chip small{color:var(--muted)}
+button{font:inherit}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:16px;box-shadow:0 4px 0 #5B3FB0;padding:14px 22px;font-weight:700;font-size:1.05rem;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:0;box-shadow:0 4px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-weight:600;color:var(--muted);font-size:.95rem}
+.bar{height:8px;background:#fff;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.tag .dot{width:9px;height:9px;border-radius:50%}
+.q{font-size:1.25rem;font-weight:700;margin:10px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:1rem}
+.opt b{flex:0 0 28px;height:28px;border-radius:8px;background:var(--chip);display:grid;place-items:center;font-size:.9rem}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad b{background:var(--bad);color:#fff}
+.fb{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:.98rem;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-bg);border-left:5px solid var(--ok)}
+.fb.bad{background:var(--bad-bg);border-left:5px solid var(--bad)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.score{font-family:"Baloo 2",system-ui,sans-serif;font-size:clamp(3.5rem,14vw,5.5rem);font-weight:800;line-height:1}
+.brk{display:grid;gap:8px;margin:18px 0}
+.brk div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--chip);border-radius:10px;font-size:.95rem}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev p{margin:4px 0}
+.rev .y{color:var(--bad)} .rev .c{color:var(--ok);font-weight:700}
+.hidden{display:none!important}
+.hint{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:auto repeat(4,1fr);gap:4px;font-size:.8rem;margin-top:8px;overflow-x:auto}
+.grid span{background:var(--chip);padding:6px 8px;border-radius:6px}
+.grid .h{font-weight:700;background:transparent}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home">
+  <h1>Chapter 11: Mutual Fund Scheme Performance</h1>
+  <p class="sub">Chapter 11 • Adult learning • Understanding, application and analysis</p>
+  <div class="panel">
+    <div class="label" style="margin-top:0">Sections</div>
+    <div class="chips" id="chapChips"></div>
+    <div class="label">Number of questions</div>
+    <div class="chips" id="countChips"></div>
+    <div class="row" style="margin-top:24px">
+      <button class="btn" id="startBtn">Start quiz</button>
+      <span class="hint" id="poolInfo"></span>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:14px">Tip: press 1–4 to pick an answer, Enter for the next question.</p>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="top"><span id="qCount"></span><span id="qScore"></span></div>
+  <div class="bar"><i id="qBar"></i></div>
+  <div class="panel">
+    <span class="tag" id="qTag"></span>
+    <div class="q" id="qText"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="fb" id="qFb"></div>
+    <div class="foot">
+      <button class="btn ghost" id="quitBtn">End quiz</button>
+      <button class="btn" id="nextBtn" disabled>Next</button>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="hidden">
+  <div class="panel">
+    <h2>Your score</h2>
+    <div class="row" style="align-items:baseline;margin-top:8px"><span class="score" id="rScore"></span><span id="rPct" style="font-weight:700;color:var(--muted)"></span></div>
+    <p id="rMsg" style="margin:8px 0 0"></p>
+    <div class="brk" id="rBrk"></div>
+    <div class="row">
+      <button class="btn" id="retryWrongBtn">Retry wrong answers</button>
+      <button class="btn ghost" id="homeBtn">New quiz</button>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px" id="revPanel">
+    <h2>Review mistakes</h2>
+    <div id="rRev"></div>
+  </div>
+</section>
+
+</div>
+<script>
+/* [question, [correct, wrong1, wrong2, wrong3], explanation] — options shuffled at runtime */
+const CH = [{"name": "Chapter notes practice", "qs": [["A benchmark is primarily used to:", ["Evaluate a scheme’s performance against a comparable index", "Guarantee future returns", "Determine investor KYC status", "Set the scheme’s face value"], "A benchmark is a comparable index for evaluating mutual fund performance."], ["Why should a benchmark align with a scheme’s investment objective and asset allocation?", ["It makes the performance comparison meaningful", "It ensures the scheme beats the index", "It removes tracking error", "It determines tax treatment"], "A comparable benchmark should reflect the scheme’s objective, strategy and asset allocation."], ["What does a Price Return Index (PRI) capture?", ["Capital appreciation only", "Capital gains plus dividends/interest", "Only coupon income", "Only volatility"], "PRI captures capital appreciation of index constituents."], ["What additional component does a Total Return Index (TRI) include?", ["Dividends and interest", "Only management fees", "Only taxes", "Only trading volume"], "TRI includes capital gains and dividends/interest."], ["According to the notes, since when are mutual fund schemes benchmarked against TRI?", ["February 1, 2018", "April 1, 2020", "January 31, 2018", "August 2025"], "The notes state TRI benchmarking from February 1, 2018."], ["A sectoral equity scheme is best compared with:", ["A relevant sector/theme index", "A broad debt index", "A gold price benchmark", "Any index with the highest return"], "Sectoral/thematic schemes should use a relevant sector/theme index."], ["A diversified large-cap scheme should generally be compared with:", ["A broad large-cap index such as Nifty 50", "A narrow single-sector index", "A small-cap index", "A bond index"], "The notes give Nifty 50 as an example for large-cap funds."], ["Who approves a justified change in a scheme benchmark, as stated in the notes?", ["Trustees", "Distributor", "RTA", "Investor alone"], "The notes state benchmark changes require justification and trustee approval."], ["A benchmark should align with the scheme’s:", ["Objective, asset allocation and investment strategy", "Distributor commission", "NFO dates", "Investor account type"], "The benchmark should reflect the scheme’s objective, allocation and strategy."], ["Which index captures both capital gains and dividends/interest?", ["Total Return Index", "Price Return Index", "Equal-weighted index", "Price-weighted index"], "TRI includes capital gains and dividends/interest."], ["Since when do mutual fund schemes benchmark against TRI according to the notes?", ["1 February 2018", "1 April 2020", "1 January 2015", "31 March 2024"], "The notes state TRI benchmarking has applied since 1 February 2018."], ["A sectoral fund should generally be compared with:", ["A relevant sector index", "A broad index unrelated to the sector", "A gold price index", "A short-term money market index"], "Sectoral schemes should use the relevant sector index."], ["A gilt fund should generally use which benchmark type?", ["Government Securities index", "Gold price", "Sector index", "International equity index"], "Gilt funds use Government Securities indices."], ["A hybrid fund benchmark should reflect:", ["Its equity and debt allocation", "Only its largest stock", "Only its cash holdings", "The AMC’s AUM"], "Hybrid funds use a blended benchmark reflecting equity and debt allocation."], ["Which ratio measures excess return per unit of total risk or volatility?", ["Sharpe ratio", "Treynor ratio", "Information ratio", "Tracking error"], "Sharpe ratio measures excess return per unit of total risk."], ["Which ratio measures excess return per unit of market risk (beta)?", ["Treynor ratio", "Sharpe ratio", "Alpha", "Tracking error"], "Treynor ratio uses beta as the measure of market risk."], ["Positive alpha indicates that a fund:", ["Generated excess return over that expected for its market risk", "Tracked its benchmark exactly", "Had zero volatility", "Had a lower expense ratio"], "Positive alpha indicates outperformance relative to return expected based on beta."], ["Which measure indicates how closely a fund follows its benchmark?", ["Tracking error", "Sharpe ratio", "Beta", "CAGR"], "Tracking error measures closeness of fund returns to benchmark returns."]]}, {"name": "Uploaded mock examination questions", "qs": [["Which of the following best describes 'Standard Deviation'?", ["the statistical measure of the overall volatility or dispersion of a fund's returns", "a benchmark index capturing only the capital appreciation of its constituents", "the measure of how closely an index fund follows the returns of its benchmark", "the excess return generated over the expected return predicted by the fund's Beta"], "The term 'Standard Deviation' is defined as: the statistical measure of the overall volatility or dispersion of a fund's returns."], ["Which term corresponds to the following definition: 'the statistical measure of the overall volatility or dispersion of a fund's returns'?", ["Standard Deviation", "Total Return Index (TRI)", "Tracking Error", "Beta"], "The correct term for this definition is 'Standard Deviation'."], ["Which of the following best describes 'Beta'?", ["the measure of a fund's sensitivity to broad market movements or benchmark changes", "the measure of how closely an index fund follows the returns of its benchmark", "the measure of excess return earned per unit of total risk taken", "the excess return generated over the expected return predicted by the fund's Beta"], "The term 'Beta' is defined as: the measure of a fund's sensitivity to broad market movements or benchmark changes."], ["Which term corresponds to the following definition: 'the measure of how closely an index fund follows the returns of its benchmark'?", ["Tracking Error", "Standard Deviation", "Total Return Index (TRI)", "Treynor Ratio"], "The correct term for this definition is 'Tracking Error'."], ["Which of the following best describes 'Sharpe Ratio'?", ["the measure of excess return earned per unit of total risk taken", "the statistical measure of the overall volatility or dispersion of a fund's returns", "the measure of excess return earned per unit of systematic market risk", "the measure of a fund's sensitivity to broad market movements or benchmark changes"], "The term 'Sharpe Ratio' is defined as: the measure of excess return earned per unit of total risk taken."], ["Which term corresponds to the following definition: 'the measure of excess return earned per unit of systematic market risk'?", ["Treynor Ratio", "Sharpe Ratio", "Standard Deviation", "Total Return Index (TRI)"], "The correct term for this definition is 'Treynor Ratio'."], ["Which term corresponds to the following definition: 'the measure of excess return earned per unit of total risk taken'?", ["Sharpe Ratio", "Beta", "Alpha", "Tracking Error"], "The correct term for this definition is 'Sharpe Ratio'."], ["Which of the following best describes 'Tracking Error'?", ["the measure of how closely an index fund follows the returns of its benchmark", "the measure of a fund's sensitivity to broad market movements or benchmark changes", "a benchmark index capturing both capital gains and reinvested dividends/interest", "the measure of excess return earned per unit of total risk taken"], "The term 'Tracking Error' is defined as: the measure of how closely an index fund follows the returns of its benchmark."], ["Which term corresponds to the following definition: 'the measure of a fund's sensitivity to broad market movements or benchmark changes'?", ["Beta", "Treynor Ratio", "Tracking Error", "Standard Deviation"], "The correct term for this definition is 'Beta'."], ["Which term corresponds to the following definition: 'the excess return generated over the expected return predicted by the fund's Beta'?", ["Alpha", "Tracking Error", "Beta", "Standard Deviation"], "The correct term for this definition is 'Alpha'."], ["Which bias is defined as 'giving greater weight to recent events or performance when making investment decisions'?", ["Recency Bias", "Familiarity Bias", "Overconfidence", "Availability Heuristic"], "Recency bias causes investors to chase the past year's top-performing funds."]]}];
+const PAL=["#4FB3A9","#7C5CD6","#F2A541","#6C8EE0","#E58FAE","#6A994E","#E07A5F","#3D9BD1"];
+CH.forEach((c,i)=>{if(!c.color)c.color=PAL[i%PAL.length];if(!c.id)c.id="s"+i;});
+const COUNTS=[10,25,50,"All"];
+let selChaps=new Set(CH.map(c=>c.id)), selCount=25;
+let deck=[],idx=0,score=0,answered=false,wrong=[],results={};
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function renderHome(){
+  const cc=$("chapChips");cc.innerHTML="";
+  const total=CH.reduce((n,c)=>n+c.qs.length,0);
+  const all=document.createElement("button");all.className="chip";
+  all.setAttribute("aria-pressed",selChaps.size===CH.length);
+  all.innerHTML=`All sections <small>${total}</small>`;
+  all.onclick=()=>{selChaps=selChaps.size===CH.length?new Set():new Set(CH.map(c=>c.id));renderHome();};
+  cc.appendChild(all);
+  CH.forEach(c=>{const b=document.createElement("button");b.className="chip";
+    b.setAttribute("aria-pressed",selChaps.has(c.id));
+    b.innerHTML=`<span class="dot" style="background:${c.color}"></span>${esc(c.name)} <small>${c.qs.length}</small>`;
+    b.onclick=()=>{selChaps.has(c.id)?selChaps.delete(c.id):selChaps.add(c.id);renderHome();};
+    cc.appendChild(b);});
+  const kc=$("countChips");kc.innerHTML="";
+  COUNTS.forEach(n=>{const b=document.createElement("button");b.className="chip";
+    b.setAttribute("aria-pressed",selCount===n);b.textContent=n;
+    b.onclick=()=>{selCount=n;renderHome();};kc.appendChild(b);});
+  const pool=CH.filter(c=>selChaps.has(c.id)).reduce((n,c)=>n+c.qs.length,0);
+  $("poolInfo").textContent=pool?`${pool} questions available`:"Pick at least one section";
+  $("startBtn").disabled=!pool;
+}
+const build=list=>list.map(({c,q})=>({c,text:q[0],exp:q[2],opts:shuffle(q[1].map((t,i)=>({t,ok:i===0})))}));
+function start(list){deck=list;idx=0;score=0;wrong=[];results={};show("quiz");renderQ();}
+function startFromHome(){
+  let pool=[];CH.filter(c=>selChaps.has(c.id)).forEach(c=>c.qs.forEach(q=>pool.push({c,q})));
+  pool=shuffle(pool);if(selCount!=="All")pool=pool.slice(0,selCount);
+  start(build(pool));
+}
+function show(id){["home","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
+function renderQ(){
+  answered=false;const d=deck[idx];
+  $("qCount").textContent=`Question ${idx+1} of ${deck.length}`;
+  $("qScore").textContent=`Score ${score}`;
+  $("qBar").style.width=(idx/deck.length*100)+"%";
+  $("qTag").innerHTML=`<span class="dot" style="background:${d.c.color}"></span>${esc(d.c.name)}`;
+  $("qText").textContent=d.text;
+  const o=$("qOpts");o.innerHTML="";
+  d.opts.forEach((op,i)=>{const b=document.createElement("button");b.className="opt";
+    b.innerHTML=`<b>${"ABCD"[i]}</b><span>${esc(op.t)}</span>`;b.onclick=()=>pick(i);o.appendChild(b);});
+  $("qFb").className="fb";$("qFb").textContent="";
+  $("nextBtn").disabled=true;$("nextBtn").textContent=idx===deck.length-1?"See score":"Next";
+  o.firstChild.focus({preventScroll:true});
+}
+function pick(i){
+  if(answered)return;answered=true;
+  const d=deck[idx],btns=[...$("qOpts").children],ok=d.opts[i].ok;
+  btns.forEach((b,j)=>{b.disabled=true;if(d.opts[j].ok)b.classList.add("ok");});
+  const r=results[d.c.id]||(results[d.c.id]={c:d.c,right:0,total:0});r.total++;
+  const fb=$("qFb"),ans=d.opts.find(x=>x.ok).t;
+  if(ok){score++;r.right++;fb.className="fb show ok";fb.innerHTML=`<strong>Correct.</strong> ${esc(d.exp)}`;}
+  else{btns[i].classList.add("bad");wrong.push({d,picked:d.opts[i].t});
+    fb.className="fb show bad";fb.innerHTML=`<strong>Not quite.</strong> Answer: ${esc(ans)}. ${esc(d.exp)}`;}
+  $("qScore").textContent=`Score ${score}`;
+  $("nextBtn").disabled=false;$("nextBtn").focus({preventScroll:true});
+}
+function next(){if(!answered)return;idx++;idx<deck.length?renderQ():finish();}
+function finish(){
+  const n=Object.values(results).reduce((s,r)=>s+r.total,0);
+  show("result");
+  $("rScore").textContent=`${score}/${n}`;
+  const pct=n?Math.round(score/n*100):0;$("rPct").textContent=`${pct}%`;
+  $("rMsg").textContent=!n?"No questions answered.":pct>=90?"Excellent — you know this very well.":pct>=70?"Good work. Review the mistakes below to close the gaps.":pct>=50?"Fair. Go through the mistakes, then retry them.":"Re-read the lesson, then retry the wrong answers.";
+  $("rBrk").innerHTML=Object.values(results).map(r=>`<div><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${r.c.color};margin-right:8px"></span>${esc(r.c.name)}</span><strong>${r.right}/${r.total}</strong></div>`).join("");
+  $("retryWrongBtn").classList.toggle("hidden",!wrong.length);
+  $("revPanel").classList.toggle("hidden",!wrong.length);
+  $("rRev").innerHTML=wrong.map(w=>`<div class="rev"><p><strong>${esc(w.d.text)}</strong></p><p class="y">Your answer: ${esc(w.picked)}</p><p class="c">Correct: ${esc(w.d.opts.find(x=>x.ok).t)}</p><p class="hint">${esc(w.d.exp)}</p></div>`).join("");
+}
+$("startBtn").onclick=startFromHome;
+$("nextBtn").onclick=next;
+$("quitBtn").onclick=finish;
+$("homeBtn").onclick=()=>{show("home");renderHome();};
+$("retryWrongBtn").onclick=()=>start(shuffle(wrong.map(w=>({...w.d,opts:shuffle(w.d.opts)}))));
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hidden"))return;
+  const k=parseInt(e.key,10);
+  if(k>=1&&k<=4&&!answered&&deck[idx].opts[k-1])pick(k-1);
+  else if(e.key==="Enter"&&answered){e.preventDefault();next();}
+});
+renderHome();
+</script>
+</body>
+</html>

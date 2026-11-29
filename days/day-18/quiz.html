@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 18: Introduction to Interest Rate, Interest Rate Instruments and Fixed Income Market — Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#EDE7FB; --surface:#FFFFFF; --ink:#2E2350; --muted:#6B6290; --line:#D9CFF3;
+  --accent:#7C5CD6; --accent-ink:#FFFFFF; --ok:#3E9B6A; --ok-bg:#DFF3E7; --bad:#D9725B; --bad-bg:#FBE5DF;
+  --chip:#F4F0FD;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,2.8rem);font-weight:800}
+h2{font-size:1.5rem;font-weight:700}
+.sub{color:var(--muted);margin:6px 0 24px}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 5px 0 var(--line)}
+.label{font-weight:700;margin:20px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid transparent;background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:.95rem;cursor:pointer;display:flex;align-items:center;gap:8px}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:#E3DAFB}
+.chip small{color:var(--muted)}
+button{font:inherit}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:16px;box-shadow:0 4px 0 #5B3FB0;padding:14px 22px;font-weight:700;font-size:1.05rem;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);border:0;box-shadow:0 4px 0 var(--line)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-weight:600;color:var(--muted);font-size:.95rem}
+.bar{height:8px;background:#fff;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.tag .dot{width:9px;height:9px;border-radius:50%}
+.q{font-size:1.25rem;font-weight:700;margin:10px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:1rem}
+.opt b{flex:0 0 28px;height:28px;border-radius:8px;background:var(--chip);display:grid;place-items:center;font-size:.9rem}
+.opt:hover:not(:disabled){border-color:var(--muted)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.bad b{background:var(--bad);color:#fff}
+.fb{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:.98rem;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-bg);border-left:5px solid var(--ok)}
+.fb.bad{background:var(--bad-bg);border-left:5px solid var(--bad)}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px}
+.score{font-family:"Baloo 2",system-ui,sans-serif;font-size:clamp(3.5rem,14vw,5.5rem);font-weight:800;line-height:1}
+.brk{display:grid;gap:8px;margin:18px 0}
+.brk div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--chip);border-radius:10px;font-size:.95rem}
+.rev{border-top:1px solid var(--line);padding:14px 0}
+.rev p{margin:4px 0}
+.rev .y{color:var(--bad)} .rev .c{color:var(--ok);font-weight:700}
+.hidden{display:none!important}
+.hint{color:var(--muted);font-size:.85rem}
+.grid{display:grid;grid-template-columns:auto repeat(4,1fr);gap:4px;font-size:.8rem;margin-top:8px;overflow-x:auto}
+.grid span{background:var(--chip);padding:6px 8px;border-radius:6px}
+.grid .h{font-weight:700;background:transparent}
+@media (prefers-reduced-motion:reduce){.bar>i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="home">
+  <h1>Chapter 18: Introduction to Interest Rate, Interest Rate Instruments and Fixed Income Market</h1>
+  <p class="sub">Chapter 18 • Adult learning • Understanding, application and analysis</p>
+  <div class="panel">
+    <div class="label" style="margin-top:0">Sections</div>
+    <div class="chips" id="chapChips"></div>
+    <div class="label">Number of questions</div>
+    <div class="chips" id="countChips"></div>
+    <div class="row" style="margin-top:24px">
+      <button class="btn" id="startBtn">Start quiz</button>
+      <span class="hint" id="poolInfo"></span>
+    </div>
+  </div>
+  <p class="hint" style="margin-top:14px">Tip: press 1–4 to pick an answer, Enter for the next question.</p>
+</section>
+
+<section id="quiz" class="hidden">
+  <div class="top"><span id="qCount"></span><span id="qScore"></span></div>
+  <div class="bar"><i id="qBar"></i></div>
+  <div class="panel">
+    <span class="tag" id="qTag"></span>
+    <div class="q" id="qText"></div>
+    <div class="opts" id="qOpts"></div>
+    <div class="fb" id="qFb"></div>
+    <div class="foot">
+      <button class="btn ghost" id="quitBtn">End quiz</button>
+      <button class="btn" id="nextBtn" disabled>Next</button>
+    </div>
+  </div>
+</section>
+
+<section id="result" class="hidden">
+  <div class="panel">
+    <h2>Your score</h2>
+    <div class="row" style="align-items:baseline;margin-top:8px"><span class="score" id="rScore"></span><span id="rPct" style="font-weight:700;color:var(--muted)"></span></div>
+    <p id="rMsg" style="margin:8px 0 0"></p>
+    <div class="brk" id="rBrk"></div>
+    <div class="row">
+      <button class="btn" id="retryWrongBtn">Retry wrong answers</button>
+      <button class="btn ghost" id="homeBtn">New quiz</button>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:16px" id="revPanel">
+    <h2>Review mistakes</h2>
+    <div id="rRev"></div>
+  </div>
+</section>
+
+</div>
+<script>
+/* [question, [correct, wrong1, wrong2, wrong3], explanation] — options shuffled at runtime */
+const CH = [{"name": "Chapter notes practice", "qs": [["A bond’s price generally moves in which direction when market interest rates rise?", ["Falls", "Rises", "Remains unchanged", "Becomes equal to face value"], "Bond prices and market interest rates generally move inversely."], ["Which instrument represents a short-term Government security issued at a discount and redeemed at face value?", ["Treasury Bill", "Commercial Paper", "Certificate of Deposit", "Corporate bond"], "T-Bills are short-term Government securities issued at discount and redeemed at face value."], ["A company raises short-term working capital through an unsecured money-market instrument. Which instrument is this?", ["Commercial Paper", "T-Bill", "Market Repo", "Government bond"], "Commercial Paper is an unsecured short-term instrument issued by companies/eligible entities."], ["Which instrument is a negotiable money-market instrument issued by banks and eligible financial institutions?", ["Certificate of Deposit", "Commercial Paper", "Cash Management Bill", "Corporate Bond Index"], "CDs are issued by banks and eligible financial institutions."], ["Call money refers to unsecured borrowing/lending typically for:", ["Overnight", "More than 14 days up to one year", "One to three years", "More than one year"], "Call money is very short-term, typically overnight."], ["Notice money generally covers unsecured borrowing/lending for:", ["More than 1 day and up to 14 days", "Overnight only", "More than 14 days up to 1 year", "More than 1 year"], "Notice money is for periods exceeding one day and up to 14 days."], ["A repo transaction is best described as:", ["Sale of securities with an agreement to repurchase later", "Unsecured overnight borrowing", "Issuance of equity shares", "A dividend distribution"], "A repo is secured borrowing using securities sold with an agreement to repurchase."], ["Which regulator manages the money market and G-Sec market, including Government borrowing?", ["RBI", "SEBI only", "AMFI", "IRDAI"], "The notes assign these functions to RBI."], ["What is the main role of a credit rating agency?", ["Assess issuer/instrument creditworthiness and default risk", "Set the policy repo rate", "Calculate mutual fund NAV", "Guarantee repayment"], "CRAs provide an assessment of creditworthiness and default risk."], ["Which is a macro factor affecting interest rates?", ["Fiscal deficit and government borrowing", "Seniority of a specific bond", "Security of one bond", "Liquidity of one issuer’s bond"], "Fiscal deficit and government borrowing are listed as macro factors."], ["Which is a micro factor affecting interest rates?", ["Credit risk", "Global interest rates", "Supply of money", "Central bank actions"], "Credit risk is listed as a micro factor."], ["Which rate accounts for the effect of compounding?", ["Effective rate", "Nominal rate", "Real rate", "Coupon rate"], "The effective rate is the actual rate after accounting for compounding."], ["Which rate is adjusted for inflation?", ["Real interest rate", "Nominal interest rate", "Coupon rate", "Issue yield"], "The real interest rate is adjusted for inflation."], ["The principal amount on which a bond coupon is calculated is its:", ["Face value", "Issue price", "Market price", "Accrued interest"], "Face value is the principal amount on which coupon is calculated."], ["A bond’s coupon rate is expressed as a percentage of its:", ["Face value", "Market price", "Accrued interest", "Issue premium"], "Coupon rate is the annual coupon as a percentage of face value."], ["Which bonds are issued by state governments?", ["State Development Loans", "Municipal bonds", "Corporate NCDs", "AT1 bonds"], "The notes identify state government securities as SDLs."], ["A zero-coupon bond earns its return primarily through:", ["Issue at discount and redemption at face value", "Monthly coupon payments", "Floating coupon resets", "Dividend distribution"], "Zero-coupon bonds do not pay periodic interest and are redeemed at face value."], ["Which bond gives the issuer the right to redeem before maturity?", ["Callable bond", "Puttable bond", "Straight bond", "Perpetual bond"], "A call option gives the issuer the right to redeem early."], ["Which debt has lower repayment priority than senior debt?", ["Subordinated or junior debt", "Secured senior debt", "Government sovereign debt", "First-ranking debt"], "Subordinated debt ranks below senior debt and carries higher risk."]]}, {"name": "Uploaded mock examination questions", "qs": [["Which term corresponds to the following definition: 'the risk that interim cash flows must be invested at lower prevailing rates'?", ["Reinvestment Risk", "Credit Risk", "Inflation Risk", "Concentration Risk"], "The correct term for this definition is 'Reinvestment Risk'."], ["Which of the following best describes 'Clean Price'?", ["the quoted price of a bond in the secondary market excluding accrued interest", "the annual coupon income expressed as a percentage of the bond's current market price", "a short-term government security issued at a discount and redeemed at face value", "the weighted average time required to receive all of a bond's cash flows"], "The term 'Clean Price' is defined as: the quoted price of a bond in the secondary market excluding accrued interest."], ["Which of the following best describes 'Floating Rate Bond'?", ["a debt instrument where the coupon is periodically reset based on a benchmark rate", "an unsecured short-term debt instrument issued by corporations to meet working capital needs", "the annual coupon income expressed as a percentage of the bond's current market price", "the quoted price of a bond in the secondary market excluding accrued interest"], "The term 'Floating Rate Bond' is defined as: a debt instrument where the coupon is periodically reset based on a benchmark rate."], ["Which term corresponds to the following definition: 'the weighted average time required to receive all of a bond's cash flows'?", ["Macaulay Duration", "Floating Rate Bond", "Current Yield", "Yield to Maturity (YTM)"], "The correct term for this definition is 'Macaulay Duration'."], ["Which of the following best describes 'Yield to Maturity (YTM)'?", ["the annualized return if a bond is held to maturity and all coupons are reinvested", "a short-term government security issued at a discount and redeemed at face value", "the adjustment for the non-linear, curved relationship between bond prices and yields", "the approximate percentage change in a bond's price for a 1% change in yield"], "The term 'Yield to Maturity (YTM)' is defined as: the annualized return if a bond is held to maturity and all coupons are reinvested."], ["Which term corresponds to the following definition: 'the quoted price of a bond in the secondary market excluding accrued interest'?", ["Clean Price", "Commercial Paper (CP)", "Convexity", "Dirty Price"], "The correct term for this definition is 'Clean Price'."], ["Which term corresponds to the following definition: 'the adjustment for the non- linear, curved relationship between bond prices and yields'?", ["Convexity", "Yield to Maturity (YTM)", "Commercial Paper (CP)", "Dirty Price"], "The correct term for this definition is 'Convexity'."], ["Which term corresponds to the following definition: 'a short-term government security issued at a discount and redeemed at face value'?", ["Treasury Bill (T-Bill)", "Yield to Maturity (YTM)", "Macaulay Duration", "Clean Price"], "The correct term for this definition is 'Treasury Bill (T-Bill)'."], ["Which of the following best describes 'Modified Duration'?", ["the approximate percentage change in a bond's price for a 1% change in yield", "the weighted average time required to receive all of a bond's cash flows", "an unsecured short-term debt instrument issued by corporations to meet working capital needs", "the quoted price of a bond in the secondary market excluding accrued interest"], "The term 'Modified Duration' is defined as: the approximate percentage change in a bond's price for a 1% change in yield."], ["Which term corresponds to the following definition: 'the risk that changing market interest rates will inversely affect bond prices'?", ["Interest Rate Risk", "Credit Risk", "Market Risk", "Liquidity Risk"], "The correct term for this definition is 'Interest Rate Risk'."], ["Which term corresponds to the following definition: 'the annual coupon income expressed as a percentage of the bond's current market price'?", ["Current Yield", "Macaulay Duration", "Floating Rate Bond", "Clean Price"], "The correct term for this definition is 'Current Yield'."], ["Which of the following best describes 'Dirty Price'?", ["the actual settlement price paid by a bond buyer including accrued interest", "the adjustment for the non-linear, curved relationship between bond prices and yields", "the quoted price of a bond in the secondary market excluding accrued interest", "the annual coupon income expressed as a percentage of the bond's current market price"], "The term 'Dirty Price' is defined as: the actual settlement price paid by a bond buyer including accrued interest."], ["Which term corresponds to the following definition: 'the approximate percentage change in a bond's price for a 1% change in yield'?", ["Modified Duration", "Convexity", "Current Yield", "Treasury Bill (T-Bill)"], "The correct term for this definition is 'Modified Duration'."], ["Which term corresponds to the following definition: 'an unsecured short-term debt instrument issued by corporations to meet working capital needs'?", ["Commercial Paper (CP)", "Dirty Price", "Clean Price", "Current Yield"], "The correct term for this definition is 'Commercial Paper (CP)'."], ["Which term corresponds to the following definition: 'a debt instrument where the coupon is periodically reset based on a benchmark rate'?", ["Floating Rate Bond", "Commercial Paper (CP)", "Macaulay Duration", "Treasury Bill (T-Bill)"], "The correct term for this definition is 'Floating Rate Bond'."], ["Which of the following best describes 'Current Yield'?", ["the annual coupon income expressed as a percentage of the bond's current market price", "the annualized return if a bond is held to maturity and all coupons are reinvested", "the adjustment for the non-linear, curved relationship between bond prices and yields", "the weighted average time required to receive all of a bond's cash flows"], "The term 'Current Yield' is defined as: the annual coupon income expressed as a percentage of the bond's current market price."], ["Which of the following best describes 'Treasury Bill (T-Bill)'?", ["a short-term government security issued at a discount and redeemed at face value", "an unsecured short-term debt instrument issued by corporations to meet working capital needs", "the quoted price of a bond in the secondary market excluding accrued interest", "the actual settlement price paid by a bond buyer including accrued interest"], "The term 'Treasury Bill (T-Bill)' is defined as: a short-term government security issued at a discount and redeemed at face value."], ["Which of the following best describes 'Convexity'?", ["the adjustment for the non-linear, curved relationship between bond prices and yields", "the weighted average time required to receive all of a bond's cash flows", "the quoted price of a bond in the secondary market excluding accrued interest", "an unsecured short-term debt instrument issued by corporations to meet working capital needs"], "The term 'Convexity' is defined as: the adjustment for the non-linear, curved relationship between bond prices and yields."], ["Which of the following best describes 'Interest Rate Risk'?", ["the risk that changing market interest rates will inversely affect bond prices", "the risk of losses due to broader macroeconomic movements affecting all securities", "withdrawing fixed amounts or units from a mutual fund at regular intervals", "the risk of being unable to quickly sell an investment at its fair market value"], "The term 'Interest Rate Risk' is defined as: the risk that changing market interest rates will inversely affect bond prices."], ["Which term corresponds to the following definition: 'the annualized return if a bond is held to maturity and all coupons are reinvested'?", ["Yield to Maturity (YTM)", "Dirty Price", "Commercial Paper (CP)", "Modified Duration"], "The correct term for this definition is 'Yield to Maturity (YTM)'."], ["Which term corresponds to the following definition: 'the actual settlement price paid by a bond buyer including accrued interest'?", ["Dirty Price", "Commercial Paper (CP)", "Floating Rate Bond", "Convexity"], "The correct term for this definition is 'Dirty Price'."], ["Which of the following best describes 'Commercial Paper (CP)'?", ["an unsecured short-term debt instrument issued by corporations to meet working capital needs", "the actual settlement price paid by a bond buyer including accrued interest", "a debt instrument where the coupon is periodically reset based on a benchmark rate", "the annualized return if a bond is held to maturity and all coupons are reinvested"], "The term 'Commercial Paper (CP)' is defined as: an unsecured short-term debt instrument issued by corporations to meet working capital needs."], ["What does an 'Inverted Yield Curve' indicate?", ["Short-term interest rates are higher than long-term rates, sloping downwards", "Medium-term rates are the highest", "Long-term interest rates are higher than short-term rates", "Yields are perfectly flat across all maturities"], "An inverted yield curve is downward-sloping and often associated with expectations of an economic slowdown."], ["In fixed income, what does 'PV01' (or PVBP) measure?", ["The change in a bond's price in currency terms for a 1 basis-point (0.01%) change in yield", "The premium value of a 1-month option", "The present value of 1 year's worth of coupons", "The probability of default in 1 year"], "PV01 indicates the monetary price sensitivity to a very small change in interest rates."], ["What is a 'Floating Rate Bond'?", ["A bond whose coupon is linked to a benchmark interest rate and is periodically reset", "A bond traded exclusively on international exchanges", "A bond that pays a fixed 5% coupon regardless of the market", "A bond whose price is immune to market fluctuations"], "A floating rate bond's coupon resets based on changes in a specified benchmark rate."], ["What is the minimum value of proposed assets required for an Infrastructure Investment Trust (InvIT) coming out with an initial offer?", ["Rs. 500 crore", "Rs. 100 crore", "Rs. 250 crore", "Rs. 1000 crore"], "The value of the proposed assets of the InvIT shall not be less than Rs. 500 crores."], ["What is a 'Step-Up Bond'?", ["A bond that pays a lower coupon initially, with the coupon increasing over time", "A bond that guarantees a step-up in credit rating", "A bond whose coupon rate decreases over time", "A bond whose principal amount increases daily"], "A Step-Up bond features an interest rate that increases at specified intervals."], ["What does the 'Dirty Price' of a bond represent?", ["The actual settlement price paid by the buyer, including accrued interest", "The quoted price minus broker commissions", "The face value minus the discount", "The price of a bond in default"], "The Dirty Price is the Clean Price plus accrued interest."], ["How is 'Current Yield' calculated for a bond?", ["Annual coupon income divided by the bond's current market price", "Annual coupon income divided by the bond's face value", "Face value divided by the current market price", "Total capital gain divided by the holding period"], "Current Yield = Annual Coupon / Current Market Price."], ["What minimum percentage of its assets must an Infrastructure Debt Fund (IDF) invest in infrastructure debt securities?", ["90%", "50%", "65%", "80%"], "An IDF must invest primarily (minimum 90% of scheme assets) in infrastructure debt securities."], ["What is the maximum maturity of Cash Management Bills (CMBs) issued by the Government?", ["Less than 91 days", "Up to 364 days", "1 to 3 years", "Over 10 years"], "CMBs are short-term Government securities with maturities of less than 91 days."], ["In an 'Inverse Floater' bond, what happens when the benchmark interest rate rises?", ["The coupon rate falls", "The face value increases", "The coupon rate rises proportionally", "The maturity date is extended"], "In an inverse floater, the coupon rate moves in the opposite direction of the benchmark rate."], ["What does a 'Normal Yield Curve' indicate?", ["Long-term interest rates are higher than short-term rates, sloping upwards", "Short-term interest rates are higher than long-term rates", "Yields fluctuate randomly with no pattern", "All maturities have the exact same yield"], "A normal yield curve is upward-sloping, indicating expectations of economic growth and higher future rates."], ["What does 'Effective Yield' measure?", ["The actual annualized return after considering the effect of compounding", "The difference between the clean price and dirty price", "The total payout over the lifetime of the bond", "The return without any compounding"], "Effective yield accounts for the compounding effect, especially when coupons are paid more than once a year."], ["What is a 'Deferred Coupon Bond'?", ["A bond that does not pay interest during the initial years but provides higher interest payments later", "A bond that only pays interest if the company makes a profit", "A bond whose maturity date is continually pushed back", "A bond that defers principal repayment indefinitely"], "Deferred coupon bonds defer interest payments for the initial years of their term."], ["What does 'Convexity' measure in fixed income?", ["It improves the duration-based price estimate by accounting for the non-linear, curved price-yield relationship", "It calculates the time until the first coupon payment", "It measures the exact yield to maturity", "It measures the linear probability of issuer default"], "Convexity accounts for the curved relationship between bond prices and yields."], ["What does the 'Clean Price' of a bond represent?", ["The quoted price of a bond in the secondary market, excluding accrued interest", "The price of the bond at issuance", "The settlement price including broker fees", "The settlement price including accrued interest"], "The Clean Price excludes accrued interest."], ["What is a 'Step-Down Bond'?", ["A bond that pays a higher coupon initially, with the coupon decreasing over time", "A floating rate bond linked to a declining index", "A zero-coupon bond that matures early", "A bond whose price automatically decreases each year"], "A Step-Down bond pays a higher coupon initially, which decreases toward maturity."], ["Which type of bond does not pay periodic interest but is issued at a deep discount to face value?", ["Zero-Coupon Bond", "Perpetual Bond", "Floating Rate Bond", "Step-Up Bond"], "Zero-coupon bonds pay no interim interest; they are issued at a discount and redeemed at par."]]}];
+const PAL=["#4FB3A9","#7C5CD6","#F2A541","#6C8EE0","#E58FAE","#6A994E","#E07A5F","#3D9BD1"];
+CH.forEach((c,i)=>{if(!c.color)c.color=PAL[i%PAL.length];if(!c.id)c.id="s"+i;});
+const COUNTS=[10,25,50,"All"];
+let selChaps=new Set(CH.map(c=>c.id)), selCount=25;
+let deck=[],idx=0,score=0,answered=false,wrong=[],results={};
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function renderHome(){
+  const cc=$("chapChips");cc.innerHTML="";
+  const total=CH.reduce((n,c)=>n+c.qs.length,0);
+  const all=document.createElement("button");all.className="chip";
+  all.setAttribute("aria-pressed",selChaps.size===CH.length);
+  all.innerHTML=`All sections <small>${total}</small>`;
+  all.onclick=()=>{selChaps=selChaps.size===CH.length?new Set():new Set(CH.map(c=>c.id));renderHome();};
+  cc.appendChild(all);
+  CH.forEach(c=>{const b=document.createElement("button");b.className="chip";
+    b.setAttribute("aria-pressed",selChaps.has(c.id));
+    b.innerHTML=`<span class="dot" style="background:${c.color}"></span>${esc(c.name)} <small>${c.qs.length}</small>`;
+    b.onclick=()=>{selChaps.has(c.id)?selChaps.delete(c.id):selChaps.add(c.id);renderHome();};
+    cc.appendChild(b);});
+  const kc=$("countChips");kc.innerHTML="";
+  COUNTS.forEach(n=>{const b=document.createElement("button");b.className="chip";
+    b.setAttribute("aria-pressed",selCount===n);b.textContent=n;
+    b.onclick=()=>{selCount=n;renderHome();};kc.appendChild(b);});
+  const pool=CH.filter(c=>selChaps.has(c.id)).reduce((n,c)=>n+c.qs.length,0);
+  $("poolInfo").textContent=pool?`${pool} questions available`:"Pick at least one section";
+  $("startBtn").disabled=!pool;
+}
+const build=list=>list.map(({c,q})=>({c,text:q[0],exp:q[2],opts:shuffle(q[1].map((t,i)=>({t,ok:i===0})))}));
+function start(list){deck=list;idx=0;score=0;wrong=[];results={};show("quiz");renderQ();}
+function startFromHome(){
+  let pool=[];CH.filter(c=>selChaps.has(c.id)).forEach(c=>c.qs.forEach(q=>pool.push({c,q})));
+  pool=shuffle(pool);if(selCount!=="All")pool=pool.slice(0,selCount);
+  start(build(pool));
+}
+function show(id){["home","quiz","result"].forEach(s=>$(s).classList.toggle("hidden",s!==id));window.scrollTo(0,0);}
+function renderQ(){
+  answered=false;const d=deck[idx];
+  $("qCount").textContent=`Question ${idx+1} of ${deck.length}`;
+  $("qScore").textContent=`Score ${score}`;
+  $("qBar").style.width=(idx/deck.length*100)+"%";
+  $("qTag").innerHTML=`<span class="dot" style="background:${d.c.color}"></span>${esc(d.c.name)}`;
+  $("qText").textContent=d.text;
+  const o=$("qOpts");o.innerHTML="";
+  d.opts.forEach((op,i)=>{const b=document.createElement("button");b.className="opt";
+    b.innerHTML=`<b>${"ABCD"[i]}</b><span>${esc(op.t)}</span>`;b.onclick=()=>pick(i);o.appendChild(b);});
+  $("qFb").className="fb";$("qFb").textContent="";
+  $("nextBtn").disabled=true;$("nextBtn").textContent=idx===deck.length-1?"See score":"Next";
+  o.firstChild.focus({preventScroll:true});
+}
+function pick(i){
+  if(answered)return;answered=true;
+  const d=deck[idx],btns=[...$("qOpts").children],ok=d.opts[i].ok;
+  btns.forEach((b,j)=>{b.disabled=true;if(d.opts[j].ok)b.classList.add("ok");});
+  const r=results[d.c.id]||(results[d.c.id]={c:d.c,right:0,total:0});r.total++;
+  const fb=$("qFb"),ans=d.opts.find(x=>x.ok).t;
+  if(ok){score++;r.right++;fb.className="fb show ok";fb.innerHTML=`<strong>Correct.</strong> ${esc(d.exp)}`;}
+  else{btns[i].classList.add("bad");wrong.push({d,picked:d.opts[i].t});
+    fb.className="fb show bad";fb.innerHTML=`<strong>Not quite.</strong> Answer: ${esc(ans)}. ${esc(d.exp)}`;}
+  $("qScore").textContent=`Score ${score}`;
+  $("nextBtn").disabled=false;$("nextBtn").focus({preventScroll:true});
+}
+function next(){if(!answered)return;idx++;idx<deck.length?renderQ():finish();}
+function finish(){
+  const n=Object.values(results).reduce((s,r)=>s+r.total,0);
+  show("result");
+  $("rScore").textContent=`${score}/${n}`;
+  const pct=n?Math.round(score/n*100):0;$("rPct").textContent=`${pct}%`;
+  $("rMsg").textContent=!n?"No questions answered.":pct>=90?"Excellent — you know this very well.":pct>=70?"Good work. Review the mistakes below to close the gaps.":pct>=50?"Fair. Go through the mistakes, then retry them.":"Re-read the lesson, then retry the wrong answers.";
+  $("rBrk").innerHTML=Object.values(results).map(r=>`<div><span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${r.c.color};margin-right:8px"></span>${esc(r.c.name)}</span><strong>${r.right}/${r.total}</strong></div>`).join("");
+  $("retryWrongBtn").classList.toggle("hidden",!wrong.length);
+  $("revPanel").classList.toggle("hidden",!wrong.length);
+  $("rRev").innerHTML=wrong.map(w=>`<div class="rev"><p><strong>${esc(w.d.text)}</strong></p><p class="y">Your answer: ${esc(w.picked)}</p><p class="c">Correct: ${esc(w.d.opts.find(x=>x.ok).t)}</p><p class="hint">${esc(w.d.exp)}</p></div>`).join("");
+}
+$("startBtn").onclick=startFromHome;
+$("nextBtn").onclick=next;
+$("quitBtn").onclick=finish;
+$("homeBtn").onclick=()=>{show("home");renderHome();};
+$("retryWrongBtn").onclick=()=>start(shuffle(wrong.map(w=>({...w.d,opts:shuffle(w.d.opts)}))));
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hidden"))return;
+  const k=parseInt(e.key,10);
+  if(k>=1&&k<=4&&!answered&&deck[idx].opts[k-1])pick(k-1);
+  else if(e.key==="Enter"&&answered){e.preventDefault();next();}
+});
+renderHome();
+</script>
+</body>
+</html>

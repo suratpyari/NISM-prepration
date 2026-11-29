@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NISM V-D Prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#EDE7FB;--surface:#FFFFFF;--ink:#2E2350;--muted:#6B6290;--line:#D9CFF3;--accent:#7C5CD6;--accent-ink:#FFFFFF;--ok:#3E9B6A;--ok-bg:#DFF3E7;--chip:#F4F0FD}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1,h2{font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,6vw,2.8rem);font-weight:800}
+h2{font-size:1.4rem;font-weight:700;margin:28px 0 12px}
+.sub{color:var(--muted);margin:6px 0 20px}
+.panel{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:16px 20px;box-shadow:0 5px 0 var(--line)}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stats div{background:var(--chip);border-radius:12px;padding:8px 14px;font-weight:700}
+.stats small{display:block;color:var(--muted);font-weight:600}
+.bar{height:8px;background:#fff;border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar>i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.hint{color:var(--muted);font-size:.85rem}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.day{display:flex;align-items:center;gap:12px;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.day.done{background:var(--ok-bg);border-color:var(--ok)}
+.tick input{width:22px;height:22px;accent-color:var(--ok);cursor:pointer}
+.txt{flex:1;min-width:0}
+.txt strong{display:block}
+.tag{font-size:.8rem;font-weight:700;color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--accent);color:var(--accent-ink);border-radius:12px;box-shadow:0 3px 0 #5B3FB0;padding:8px 14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.btn small{opacity:.8;font-weight:600}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 3px 0 var(--line);border:1px solid var(--line)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (max-width:560px){.day{flex-wrap:wrap}.acts{width:100%;padding-left:34px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>NISM Series V-D</h1>
+<p class="sub">Mutual Fund + SIF Distributors · one chapter a day · 22 days</p>
+<div class="panel">
+  <div class="stats"><div>150 <small>MCQs, 1 mark</small></div><div>3 hrs <small>duration</small></div><div>60% <small>to pass</small></div><div>10% <small>negative marking</small></div></div>
+  <div class="bar"><i id="bar"></i></div>
+  <span class="hint" id="prog"></span>
+</div>
+<h2>Daily plan</h2>
+<p class="hint">Each day: read the chapter notes, then take the quiz. Tick the day when done (saved in this browser only).</p>
+<ul id="days">
+  <li class="day" data-day="1">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 1 done"></label>
+    <div class="txt"><span class="tag">Day 1 · Mutual funds</span><strong>Chapter 1: Investment Landscape</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-01/reading.pdf">Read</a><a class="btn" href="days/day-01/quiz.html">Quiz <small>22</small></a></div>
+  </li>
+  <li class="day" data-day="2">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 2 done"></label>
+    <div class="txt"><span class="tag">Day 2 · Mutual funds</span><strong>Chapter 2: Concept and Role of a Mutual Fund</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-02/reading.pdf">Read</a><a class="btn" href="days/day-02/quiz.html">Quiz <small>32</small></a></div>
+  </li>
+  <li class="day" data-day="3">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 3 done"></label>
+    <div class="txt"><span class="tag">Day 3 · Mutual funds</span><strong>Chapter 3: Legal Structure of Mutual Funds in India</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-03/reading.pdf">Read</a><a class="btn" href="days/day-03/quiz.html">Quiz <small>18</small></a></div>
+  </li>
+  <li class="day" data-day="4">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 4 done"></label>
+    <div class="txt"><span class="tag">Day 4 · Mutual funds</span><strong>Chapter 4: Legal and Regulatory Framework</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-04/reading.pdf">Read</a><a class="btn" href="days/day-04/quiz.html">Quiz <small>20</small></a></div>
+  </li>
+  <li class="day" data-day="5">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 5 done"></label>
+    <div class="txt"><span class="tag">Day 5 · Mutual funds</span><strong>Chapter 5: Scheme Related Information</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-05/reading.pdf">Read</a><a class="btn" href="days/day-05/quiz.html">Quiz <small>18</small></a></div>
+  </li>
+  <li class="day" data-day="6">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 6 done"></label>
+    <div class="txt"><span class="tag">Day 6 · Mutual funds</span><strong>Chapter 6: Fund Distribution and Channel Management Practices</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-06/reading.pdf">Read</a><a class="btn" href="days/day-06/quiz.html">Quiz <small>19</small></a></div>
+  </li>
+  <li class="day" data-day="7">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 7 done"></label>
+    <div class="txt"><span class="tag">Day 7 · Mutual funds</span><strong>Chapter 7: Net Asset Value, Total Expense Ratio and Pricing of Units</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-07/reading.pdf">Read</a><a class="btn" href="days/day-07/quiz.html">Quiz <small>18</small></a></div>
+  </li>
+  <li class="day" data-day="8">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 8 done"></label>
+    <div class="txt"><span class="tag">Day 8 · Mutual funds</span><strong>Chapter 8: Taxation</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-08/reading.pdf">Read</a><a class="btn" href="days/day-08/quiz.html">Quiz <small>18</small></a></div>
+  </li>
+  <li class="day" data-day="9">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 9 done"></label>
+    <div class="txt"><span class="tag">Day 9 · Mutual funds</span><strong>Chapter 9: Investor Services</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-09/reading.pdf">Read</a><a class="btn" href="days/day-09/quiz.html">Quiz <small>21</small></a></div>
+  </li>
+  <li class="day" data-day="10">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 10 done"></label>
+    <div class="txt"><span class="tag">Day 10 · Mutual funds</span><strong>Chapter 10: Risk, Return and performance of funds</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-10/reading.pdf">Read</a><a class="btn" href="days/day-10/quiz.html">Quiz <small>28</small></a></div>
+  </li>
+  <li class="day" data-day="11">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 11 done"></label>
+    <div class="txt"><span class="tag">Day 11 · Mutual funds</span><strong>Chapter 11: Mutual Fund Scheme Performance</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-11/reading.pdf">Read</a><a class="btn" href="days/day-11/quiz.html">Quiz <small>29</small></a></div>
+  </li>
+  <li class="day" data-day="12">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 12 done"></label>
+    <div class="txt"><span class="tag">Day 12 · Mutual funds</span><strong>Chapter 12: Mutual Fund Scheme Selection</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-12/reading.pdf">Read</a><a class="btn" href="days/day-12/quiz.html">Quiz <small>22</small></a></div>
+  </li>
+  <li class="day" data-day="13">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 13 done"></label>
+    <div class="txt"><span class="tag">Day 13 · Derivatives</span><strong>Chapter 13: Basics of Derivatives</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-13/reading.pdf">Read</a><a class="btn" href="days/day-13/quiz.html">Quiz <small>19</small></a></div>
+  </li>
+  <li class="day" data-day="14">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 14 done"></label>
+    <div class="txt"><span class="tag">Day 14 · Derivatives</span><strong>Chapter 14: Understanding the Index</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-14/reading.pdf">Read</a><a class="btn" href="days/day-14/quiz.html">Quiz <small>27</small></a></div>
+  </li>
+  <li class="day" data-day="15">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 15 done"></label>
+    <div class="txt"><span class="tag">Day 15 · Derivatives</span><strong>Chapter 15: Introduction of Forwards and Futures</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-15/reading.pdf">Read</a><a class="btn" href="days/day-15/quiz.html">Quiz <small>34</small></a></div>
+  </li>
+  <li class="day" data-day="16">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 16 done"></label>
+    <div class="txt"><span class="tag">Day 16 · Derivatives</span><strong>Chapter 16: Introduction to Options</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-16/reading.pdf">Read</a><a class="btn" href="days/day-16/quiz.html">Quiz <small>47</small></a></div>
+  </li>
+  <li class="day" data-day="17">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 17 done"></label>
+    <div class="txt"><span class="tag">Day 17 · Derivatives</span><strong>Chapter 17: Strategies Using Equity Futures and Equity Options</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-17/reading.pdf">Read</a><a class="btn" href="days/day-17/quiz.html">Quiz <small>25</small></a></div>
+  </li>
+  <li class="day" data-day="18">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 18 done"></label>
+    <div class="txt"><span class="tag">Day 18 · Derivatives</span><strong>Chapter 18: Introduction to Interest Rate, Interest Rate Instruments and Fixed Income Market</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-18/reading.pdf">Read</a><a class="btn" href="days/day-18/quiz.html">Quiz <small>58</small></a></div>
+  </li>
+  <li class="day" data-day="19">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 19 done"></label>
+    <div class="txt"><span class="tag">Day 19 · Derivatives</span><strong>Chapter 19: Interest Rate Derivatives</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-19/reading.pdf">Read</a><a class="btn" href="days/day-19/quiz.html">Quiz <small>21</small></a></div>
+  </li>
+  <li class="day" data-day="20">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 20 done"></label>
+    <div class="txt"><span class="tag">Day 20 · Derivatives</span><strong>Chapter 20: Exchange Traded Interest Rate Futures</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-20/reading.pdf">Read</a><a class="btn" href="days/day-20/quiz.html">Quiz <small>20</small></a></div>
+  </li>
+  <li class="day" data-day="21">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 21 done"></label>
+    <div class="txt"><span class="tag">Day 21 · Derivatives</span><strong>Chapter 21: Exchange Traded Interest Rate Options</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-21/reading.pdf">Read</a><a class="btn" href="days/day-21/quiz.html">Quiz <small>21</small></a></div>
+  </li>
+  <li class="day" data-day="22">
+    <label class="tick"><input type="checkbox" aria-label="Mark day 22 done"></label>
+    <div class="txt"><span class="tag">Day 22 · Derivatives</span><strong>Chapter 22: Strategies Using Exchange Traded Derivatives</strong></div>
+    <div class="acts"><a class="btn ghost" href="days/day-22/reading.pdf">Read</a><a class="btn" href="days/day-22/quiz.html">Quiz <small>20</small></a></div>
+  </li>
+</ul>
+<h2>Resources</h2>
+<ul>
+  <li class="day"><div class="txt"><strong>Full short notes (all chapters)</strong></div><div class="acts"><a class="btn ghost" href="resources/short-notes-full.pdf">Open</a></div></li>
+  <li class="day"><div class="txt"><strong>Exam preparation kit</strong><span class="hint">Videos, mock tests 1–4, answer keys, numericals</span></div><div class="acts"><a class="btn ghost" href="resources/exam-preparation-kit.pdf">Open</a></div></li>
+  <li class="day"><div class="txt"><strong>Exam overview</strong><span class="hint">Format, marking, fee</span></div><div class="acts"><a class="btn ghost" href="resources/prep-kit-overview.pdf">Open</a></div></li>
+</ul>
+<p class="hint" style="margin-top:20px">Currency derivatives are not in this exam. Verify the final syllabus with NISM.</p>
+</div>
+<script>
+const KEY="nism-vd-done";
+let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));}catch(e){}
+const items=[...document.querySelectorAll("#days .day")];
+function render(){
+  items.forEach(li=>{const d=+li.dataset.day,on=done.has(d);li.classList.toggle("done",on);li.querySelector("input").checked=on;});
+  document.getElementById("bar").style.width=(done.size/items.length*100)+"%";
+  document.getElementById("prog").textContent=`${done.size} of ${items.length} days done`;
+}
+items.forEach(li=>li.querySelector("input").addEventListener("change",e=>{
+  const d=+li.dataset.day;e.target.checked?done.add(d):done.delete(d);
+  try{localStorage.setItem(KEY,JSON.stringify([...done]));}catch(err){}
+  render();
+}));
+render();
+</script>
+</body>
+</html>
